@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación de Código</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card-container {
+      background-color: #ffffff;
+      padding: 40px 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .code-inputs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .code-digit {
+      width: 38px;
+      height: 48px;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 500;
+      color: #333;
+      outline: none;
+      background: transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .code-digit:focus {
+      border-bottom: 2.5px solid #222;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 24px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: #e0e0e0;
+      color: #a0a0a0;
+      border: none;
+      cursor: not-allowed;
+    }
+
+    .btn-primary.active {
+      background-color: #f03e3e;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #55a3c4;
+      border: 1.5px solid #8fc5db;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: #55a3c4;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="code-inputs">
+      <input type="text" maxlength="1" class="code-digit" autofocus />
+      <input type="text" maxlength="1" class="code-digit" />
+      <input type="text" maxlength="1" class="code-digit" />
+      <input type="text" maxlength="1" class="code-digit" />
+      <input type="text" maxlength="1" class="code-digit" />
+      <input type="text" maxlength="1" class="code-digit" />
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-submit" disabled>Ingresar</button>
+      <button class="btn btn-secondary">Reenviar código</button>
+      <button class="btn btn-link">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.code-digit');
+    const submitBtn = document.getElementById('btn-submit');
+
+    inputs.forEach((input, index) => {
+    
+      input.addEventListener('input', (e) => {
+     
+        if (e.target.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+
+        checkComplete();
+      });
+
+  
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    function checkComplete() {
+      const isFilled = Array.from(inputs).every(input => input.value.trim() !== '');
+
+      if (isFilled) {
+        submitBtn.classList.add('active');
+        submitBtn.removeAttribute('disabled');
+      } else {
+        submitBtn.classList.remove('active');
+        submitBtn.setAttribute('disabled', 'true');
+      }
+    }
+  </script>
+
+</body>
+</html>
